@@ -98,7 +98,7 @@ body {
         padding-bottom: 15px;
       }
       &.active {
-        // padding: 15px 0;
+        padding: 1px 0;
       }
       a {
         display: block;
@@ -121,17 +121,17 @@ body {
     line-height: 1.2;
   }
   .scroll-down {
-    position: absolute;
-    width: 100%;
     display: flex;
-    justify-content: center;
+    position: absolute;
     bottom: 50px;
-    color: #fff;
-    // 택스트 대문자로
-    text-transform: uppercase;
+    justify-content: center;
     gap: 2px;
+    width: 100%;
+    color: #fff;
     font-size: 14px;
     font-weight: 500;
+    // 택스트 대문자로
+    text-transform: uppercase;
     span {
       display: inline-block;
       animation: scroll-animation 2s ease-in-out 0s infinite;
@@ -167,11 +167,80 @@ body {
       }
     }
   }
+  .down-arrow {
+    display: flex;
+    position: absolute;
+    bottom: 10px;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    color: #fff;
+    span {
+      font-size: 16px;
+      animation: scroll-animation 2s ease-in-out 0s infinite;
+      margin-top: -7px;
+      &:nth-child(1) {
+        animation-delay: 1s;
+      }
+      &:nth-child(2) {
+        animation-delay: 1.2s;
+      }
+      &:nth-child(3) {
+        animation-delay: 1.3s;
+      }
+      &:nth-child(4) {
+        animation-delay: 1.5s;
+      }
+    }
+  }
   video {
     height: 100vh;
     object-fit: cover;
   }
 }
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding: 20px;
+  aspect-ratio: 2 / 1;
+  // background-color: #e49f9f;
+  background-size: cover;
+  .eng {
+    color: #8f0000;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  a {
+    display: flex;
+    padding: 5px;
+    margin-top: auto;
+    background-color: #ccc;
+    align-self: flex-start;
+  }
+  &.banner01 {
+    background-image: url(../images/main/banner011.jpg);
+  }
+  &.banner02 {
+    background-image: url(../images/main/banner02.jpg);
+    a {
+      color: #fff;
+      background-color: #000;
+    }
+  }
+  &.banner03 {
+    background-image: url(../images/main/banner03.jpg);
+  }
+}
+
 @keyframes scroll-animation {
   0% {
     opacity: 0;
@@ -183,6 +252,21 @@ body {
   }
   100% {
     opacity: 0;
+    transform: translateY(50%) rotateX("9-deg");
+  }
+}
+
+@keyframes down-arrow-animation {
+  0% {
+    opacity: 0.2;
+    transform: translateY(-50%) rotateX("90deg");
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(0) rotateX("0");
+  }
+  100% {
+    opacity: 0.78;
     transform: translateY(50%) rotateX("9-deg");
   }
 }
