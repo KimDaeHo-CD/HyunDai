@@ -22,9 +22,9 @@ body {
   transition-duration: 0.25s;
 }
 .header.active .btn-all span:nth-child(2) {
+  opacity: 0;
   transform: translateX(-50%);
   transition-duration: 0.25s;
-  opacity: 0;
 }
 .header.active .btn-all span:nth-child(3) {
   top: 29px;
@@ -47,17 +47,17 @@ body {
   height: 80%;
 }
 .header .btn-all {
+  position: relative;
   z-index: 2;
   gap: 5px;
   width: 60px;
   height: 100%;
-  position: relative;
 }
 .header .btn-all span {
-  position: absolute;
-  left: 18px;
-  top: 29px;
   display: block;
+  position: absolute;
+  top: 29px;
+  left: 18px;
   width: 25px;
   height: 2px;
   transition: all 0.5s ease;
@@ -84,9 +84,17 @@ body {
   border-bottom: 1px solid #ccc;
 }
 .header .gnb .depth02 {
-  display: none;
-  padding: 15px 0;
+  overflow: hidden;
+  height: 0;
+  padding: 0;
+  transition: all 0.25s ease;
   background-color: #eee;
+}
+.header .gnb .depth02 li:first-child {
+  padding-top: 15px;
+}
+.header .gnb .depth02 li:last-child {
+  padding-bottom: 15px;
 }
 .header .gnb .depth02 a {
   display: block;
@@ -94,6 +102,26 @@ body {
   font-size: 14px;
 }
 
+.main-visual {
+  position: relative;
+}
+.main-visual .slogan {
+  position: absolute;
+  bottom: 100px;
+  left: 20px;
+  color: #fff;
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.main-visual .scroll-down {
+  position: absolute;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  bottom: 50px;
+  color: #fff;
+}
 .main-visual video {
   height: 100vh;
   -o-object-fit: cover;

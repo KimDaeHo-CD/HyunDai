@@ -21,9 +21,9 @@ body {
           transition-duration: 0.25s;
         }
         &:nth-child(2) {
+          opacity: 0;
           transform: translateX(-50%);
           transition-duration: 0.25s;
-          opacity: 0;
         }
         &:nth-child(3) {
           top: 29px;
@@ -49,16 +49,16 @@ body {
     }
   }
   .btn-all {
+    position: relative;
     z-index: 2;
     gap: 5px;
     width: 60px;
     height: 100%;
-    position: relative;
     span {
-      position: absolute;
-      left: 18px;
-      top: 29px;
       display: block;
+      position: absolute;
+      top: 29px;
+      left: 18px;
       width: 25px;
       height: 2px;
       transition: all 0.5s ease;
@@ -86,9 +86,20 @@ body {
       border-bottom: 1px solid #ccc;
     }
     .depth02 {
-      display: none;
-      padding: 15px 0;
+      overflow: hidden;
+      height: 0;
+      padding: 0;
+      transition: all 0.25s ease;
       background-color: #eee;
+      li:first-child {
+        padding-top: 15px;
+      }
+      li:last-child {
+        padding-bottom: 15px;
+      }
+      &.active {
+        // padding: 15px 0;
+      }
       a {
         display: block;
         padding: 10px 0 10px 30px;
@@ -98,6 +109,25 @@ body {
   }
 }
 .main-visual {
+  position: relative;
+  .slogan {
+    position: absolute;
+    bottom: 100px;
+    left: 20px;
+    color: #fff;
+    //
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .scroll-down {
+    position: absolute;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    bottom: 50px;
+    color: #fff;
+  }
   video {
     height: 100vh;
     object-fit: cover;
