@@ -61,3 +61,8 @@ depth01List.forEach((item) => {
     //depth02.style.display = "block";
   });
 });
+
+const mediaSlider = new Swiper(".media .slider", {
+  slidesPerView: "auto",
+  spaceBetween: 0,
+});
